@@ -47,14 +47,21 @@ public class Main {
 
         MainFrame.setVisible(true);
 
-        startButton.addActionListener(e -> { //Put this on its own thread
+        startButton.addActionListener(e -> {
+            Thread socketThread = new Thread(() -> {
+                try {
                     SocketServer server = new SocketServer();
-            try {
-                server.startServer();
-            } catch (Exception ex) {
-                throw new RuntimeException(ex);
-            }
+                    server.startServer();
+                } catch (Exception ex) {
+                    // Handle or log exceptions properly
+                    ex.printStackTrace();
+                }
+            });
+
+            socketThread.setName("SocketServer-Thread"); // optional, for clarity
+            socketThread.start(); // start the thread
         });
+
 
         stopButton.addActionListener(e -> {
             System.out.println("Close/Stop button clicked!");
