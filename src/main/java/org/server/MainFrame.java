@@ -5,7 +5,7 @@ import java.awt.*;
 
 public class MainFrame extends JFrame {
     MainFrame(){ //Sets the MainFrame for the GUI
-        setTitle("Discord bot GUI");
+        setTitle("Server Socket GUI");
         setSize(600, 280);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
